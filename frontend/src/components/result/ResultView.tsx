@@ -9,9 +9,13 @@ import { GroupCard } from './GroupCard'
 /** Grupos sempre visíveis no mobile; os demais ficam atrás de "Ver mais grupos". */
 const GRUPOS_MOBILE = 3
 
+const INTRO_GRUPOS =
+  'Os grupos reúnem distros com características parecidas. A ordem segue a aderência média das distros compatíveis de cada grupo.'
+
 /**
- * Corpo do resultado, na ordem da especificação: destaques → grupos → também
- * compatíveis → avisos. Um detalhamento aberto por vez, logo abaixo do card que
+ * Corpo do resultado, na ordem da especificação: destaques → grupo mais aderente →
+ * "Também aderentes" (demais grupos, sem números) → também compatíveis → avisos.
+ * Um detalhamento aberto por vez, logo abaixo do card que
  * contém a distro. Só exibe o `Resultado` recebido (what-if ou snapshot salvo);
  * para começar com tudo fechado num resultado novo, troque a `key`.
  */
@@ -45,7 +49,7 @@ export function ResultView({ resultado }: { resultado: Resultado }) {
             title={resultado.destaques.length === 1 ? 'Destaque fora dos grupos' : 'Destaques fora dos grupos'}
             description={
               resultado.grupos.length > 0
-                ? 'Única compatível do seu grupo e com IA acima do 1º grupo.'
+                ? 'Única compatível do seu grupo e com IA acima do grupo mais aderente.'
                 : 'Nenhum grupo tem duas ou mais distros compatíveis, então elas aparecem fora dos grupos.'
             }
             distros={resultado.destaques}
@@ -56,11 +60,21 @@ export function ResultView({ resultado }: { resultado: Resultado }) {
         </>
       )}
 
+      {resultado.grupos.length > 0 && (
+        <p className="text-label text-fg-muted">{INTRO_GRUPOS}</p>
+      )}
+
       {resultado.grupos.map((grupo, index) => {
         const escondido = !todosGrupos && index >= GRUPOS_MOBILE ? 'max-lg:hidden' : ''
         return (
           <div key={grupo.nome} className={`flex flex-col gap-3 ${escondido}`}>
-            <GroupCard grupo={grupo} highlight={index === 0} {...toggle} />
+            {index === 1 && <h3 className="mt-2 text-subheading font-semibold text-fg">Também aderentes</h3>}
+            <GroupCard
+              grupo={grupo}
+              eyebrow={index === 0 ? 'Mais aderente ao seu perfil' : undefined}
+              highlight={index === 0}
+              {...toggle}
+            />
             {detalhe(grupo.distros, grupo.nome)}
           </div>
         )
@@ -81,7 +95,7 @@ export function ResultView({ resultado }: { resultado: Resultado }) {
         <>
           <DistroListCard
             title="Também compatíveis"
-            description="Distros sem outra compatível no mesmo grupo e com IA abaixo do 1º grupo."
+            description="Distros sem outra compatível no mesmo grupo e com IA abaixo do grupo mais aderente."
             distros={resultado.tambem_compativeis}
             {...toggle}
           />
