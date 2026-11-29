@@ -8,7 +8,7 @@ type ChipProps = {
   children: ReactNode
 }
 
-/** Chip só de leitura: distros do 1º grupo, filtros aplicados, estado do relatório. */
+/** Chip só de leitura: distros do grupo mais aderente, filtros aplicados, estado do relatório. */
 export function Chip({ variant = 'selected', className = '', children }: ChipProps) {
   const tone =
     variant === 'selected'

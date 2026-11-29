@@ -14,14 +14,14 @@ function plural(n: number, singular: string, pluralForm: string): string {
   return `${n} ${n === 1 ? singular : pluralForm}`
 }
 
-/** "Linux Mint, com IA de 93% (Muito alta)". */
-function comIa(nome: string, ia: number, rotulo: string): string {
-  return `${nome}, com IA de ${formatPercent(ia)} (${rotulo})`
+/** "Linux Mint, com IA de 93% (Muito alta)"; grupo: "Família Debian, com IA médio de 87% (Alta)". */
+function comIa(nome: string, ia: number, rotulo: string, medio = false): string {
+  return `${nome}, com IA ${medio ? 'médio ' : ''}de ${formatPercent(ia)} (${rotulo})`
 }
 
 /**
  * Card 1: mesma regra do título do resultado (ResultHeader): com destaque, cita
- * primeiro a distro em destaque e depois o 1º grupo.
+ * primeiro a distro em destaque e depois o grupo mais aderente.
  */
 function perfilEFacilidade(r: Resultado, respostas: Respostas): string {
   const nivel = `A usabilidade foi avaliada para o nível ${NIVEL_LABEL[respostas.nivel]}.`
@@ -32,12 +32,12 @@ function perfilEFacilidade(r: Resultado, respostas: Respostas): string {
       r.compativeis === 1 ? 'a distro compatível aparece' : `as ${r.compativeis} distros compatíveis aparecem`
     } fora dos grupos. ${nivel}`
   }
-  const grupo = comIa(primeiro.nome, primeiro.ia, primeiro.rotulo)
+  const grupo = comIa(primeiro.nome, primeiro.ia, primeiro.rotulo, true)
   if (r.destaques.length > 0) {
     const destaques = juntarNomes(r.destaques.map((d) => comIa(d.nome, d.ia, d.rotulo)))
     return `Destaque para o seu perfil: ${destaques}, fora dos grupos. O grupo mais aderente é ${grupo}. ${nivel}`
   }
-  return `O 1º grupo é ${grupo}. ${nivel}`
+  return `O grupo mais aderente é ${grupo}. ${nivel}`
 }
 
 /** Card 2: o que a triagem (hardware, arquitetura, ambiente, tarefa) deixou passar. */

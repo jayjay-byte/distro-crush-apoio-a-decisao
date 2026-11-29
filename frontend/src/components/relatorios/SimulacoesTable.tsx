@@ -56,7 +56,7 @@ export function SimulacoesTable({ pagina, selecionada, onSelect, onPage }: Simul
                 <tr className="bg-chip text-small font-semibold text-fg-muted">
                   <th scope="col" className="px-2.5 py-2">Data</th>
                   <th scope="col" className="px-2.5 py-2">Perfil</th>
-                  <th scope="col" className="px-2.5 py-2">1º grupo (IA)</th>
+                  <th scope="col" className="px-2.5 py-2">Grupo mais aderente (IA)</th>
                   <th scope="col" className="px-2.5 py-2">Maior IA</th>
                   <th scope="col" className="px-2.5 py-2 text-right">Ação</th>
                 </tr>
@@ -118,7 +118,7 @@ export function SimulacoesTable({ pagina, selecionada, onSelect, onPage }: Simul
                       <span className="font-semibold text-accent">{ativa ? 'Selecionada' : 'Ver'}</span>
                     </span>
                     <span className="text-fg-muted">{s.perfil}</span>
-                    <span className="text-fg">{primeiroGrupo(s)}</span>
+                    <span className="text-fg">Grupo mais aderente: {primeiroGrupo(s)}</span>
                     <span className="text-fg-muted">Maior IA: {maiorIa(s)}</span>
                   </button>
                 </li>
