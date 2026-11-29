@@ -57,7 +57,7 @@ export function LoginForm() {
           label="Usuário"
           name="login"
           autoComplete="username"
-          placeholder="demo"
+          placeholder="Digite seu usuário"
           value={usuario}
           onChange={(e) => setUsuario(e.target.value)}
           aria-invalid={error ? true : undefined}
@@ -68,6 +68,7 @@ export function LoginForm() {
           name="senha"
           type={showPassword ? 'text' : 'password'}
           autoComplete="current-password"
+          placeholder="Digite sua senha"
           value={senha}
           onChange={(e) => setSenha(e.target.value)}
           aria-invalid={error ? true : undefined}
