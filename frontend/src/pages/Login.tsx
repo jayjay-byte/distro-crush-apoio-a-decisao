@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Navigate, useLocation } from 'react-router'
 import { useAuth } from '../auth/authContext'
+import { redirectAfterLogin } from '../auth/redirect'
 import { ThemeToggle } from '../components/layout/ThemeToggle'
 import { LoginForm } from '../components/login/LoginForm'
 import { LoginHero } from '../components/login/LoginHero'
@@ -9,13 +10,14 @@ import { LoginHero } from '../components/login/LoginHero'
 export default function Login() {
   const { usuario } = useAuth()
   const location = useLocation()
-  const from = (location.state as { from?: string } | null)?.from ?? '/dashboard'
+  const from = redirectAfterLogin(location.state)
 
   useEffect(() => {
     document.title = 'Entrar · Distro Crush'
   }, [])
 
-  // Já logado, ou login concluído: vai para a página pedida (padrão /dashboard).
+  // Já logado, ou login concluído: volta à rota pedida (sessão expirada ou rota protegida)
+  // ou vai para o Dashboard (depois do Sair, ou sem rota pedida válida).
   if (usuario) return <Navigate to={from} replace />
 
   return (
