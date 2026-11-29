@@ -248,12 +248,18 @@ Texto de apoio: *"Quanto a distro atende às suas respostas, não é chance de s
 
 | Tela | Conteúdo |
 |---|---|
-| **Login** | Sem alterações |
+| **Login** | Usuário e senha (placeholders "Digite seu usuário" e "Digite sua senha"). Redirecionamento depois do login: ver abaixo |
 | **Dashboard principal** | Simulações salvas: data, perfil resumido, 1º grupo e IA do grupo, distro de maior IA. Gráfico de pesos com 6 critérios (opcional) |
 | **Módulo de simulação** | Formulário (seção 3) + botões "Atualizar recomendação" e "Salvar" |
 | **Resultado** | Destaque fora dos grupos (se houver) → grupos nomeados com IA do grupo → distros com IA → Também compatíveis (se houver) → avisos |
 | **Detalhamento da distro** | IA exato, grupo, tabela peso × nota × contribuição (6 critérios), "onde perdeu pontos" em linguagem simples, informações técnicas (pacotes, init, modelo) |
 | **Relatórios** | Histórico/comparação de simulações com grupos nomeados e IA, análise de sensibilidade (seus pesos × ROC ou ROC × pesos iguais) e "Como interpretar este resultado" |
+
+**Redirecionamento depois do login:**
+
+- Depois do **Sair**, o próximo login vai sempre para o **Dashboard**.
+- Se o usuário foi levado ao Login porque a **sessão expirou** (401 da API ou fim das 8 horas) ou porque tentou abrir uma **rota protegida sem estar logado**, o login o leva de volta à rota que ele tentava abrir, com os parâmetros da URL (ex.: `/relatorios?simulacao=7`).
+- Só valem rotas internas: o destino precisa começar com `/`, não pode começar com `//` (endereço de outro site) e não pode ser o próprio `/login`. Fora disso, vai para o Dashboard.
 
 **Resultado e Detalhamento no protótipo:** os dois são seções da tela de Simulação, como no Figma, e não telas com rota própria.
 
