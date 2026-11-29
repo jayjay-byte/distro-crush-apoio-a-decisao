@@ -11,7 +11,7 @@ function relatorioUrl(id: number): string {
 }
 
 /**
- * "Última simulação" (Figma 51:567): data, perfil, RAM, 1º grupo com as distros
+ * "Última simulação" (Figma 51:567): data, perfil, RAM, grupo mais aderente com as distros
  * e IA do grupo, distro de maior IA e "Ver relatório".
  */
 export function UltimaSimulacaoCard({ ultima }: { ultima: UltimaSimulacao }) {
@@ -31,7 +31,7 @@ export function UltimaSimulacaoCard({ ultima }: { ultima: UltimaSimulacao }) {
       <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:gap-8">
         <div className="flex min-w-0 flex-1 flex-col gap-2.5">
           <p className="text-label font-semibold text-fg-muted">
-            {grupo ? `1º grupo: ${grupo.nome}` : 'Nenhum grupo exibido nesta simulação'}
+            {grupo ? `Grupo mais aderente: ${grupo.nome}` : 'Nenhum grupo exibido nesta simulação'}
           </p>
           {grupo && (
             <ul className="flex flex-wrap gap-1.5" aria-label={`Distros do grupo ${grupo.nome}`}>

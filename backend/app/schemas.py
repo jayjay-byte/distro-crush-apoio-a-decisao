@@ -172,8 +172,12 @@ class DistroResultado(BaseModel):
 class GrupoResultado(BaseModel):
     posicao: int
     nome: str
-    ia: float
+    ia: float  # média dos IA das distros compatíveis do grupo
     rotulo: str
+    # Menor e maior IA das distros compatíveis do grupo. O motor sempre preenche;
+    # snapshots salvos antes do campo existir são lidos como None.
+    ia_min: float | None = None
+    ia_max: float | None = None
     distros: list[DistroResultado]
 
 

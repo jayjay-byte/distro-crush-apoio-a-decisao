@@ -97,7 +97,7 @@ function Coluna({ titulo, ranking, principal }: ColunaProps) {
 
 /**
  * Análise de sensibilidade (sem frame no Figma; layout aprovado na Fase 4c):
- * alerta se o 1º grupo se manteve + rankings principal e alternativo lado a
+ * alerta se o grupo mais aderente se manteve + rankings principal e alternativo lado a
  * lado (seus pesos × ROC, ou ROC × pesos iguais, com os rótulos da API), com a
  * variação de posição na coluna alternativa. Carrega à parte.
  */
@@ -123,14 +123,14 @@ export function SensibilidadePanel({ simulacaoId }: { simulacaoId: number }) {
           {data.mesmo_primeiro_grupo ? (
             <Alert
               icon={ShieldCheck}
-              title={`O 1º grupo se manteve: ${data.principal.ranking.primeiro_grupo?.nome ?? '—'}`}
+              title={`O grupo mais aderente se manteve: ${data.principal.ranking.primeiro_grupo?.nome ?? '—'}`}
             >
               Com {meioDeFrase(data.alternativo.rotulo)}, o grupo mais aderente continua o mesmo.
             </Alert>
           ) : (
             <Alert
               icon={Repeat2}
-              title={`O 1º grupo mudou: ${data.principal.ranking.primeiro_grupo?.nome ?? 'nenhum grupo'} com ${meioDeFrase(
+              title={`O grupo mais aderente mudou: ${data.principal.ranking.primeiro_grupo?.nome ?? 'nenhum grupo'} com ${meioDeFrase(
                 data.principal.rotulo,
               )}; ${data.alternativo.ranking.primeiro_grupo?.nome ?? 'nenhum grupo'} com ${meioDeFrase(
                 data.alternativo.rotulo,

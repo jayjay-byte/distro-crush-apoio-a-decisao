@@ -85,8 +85,12 @@ export type DistroResultado = {
 export type GrupoResultado = {
   posicao: number
   nome: string
+  /** Média dos IA das distros compatíveis do grupo. */
   ia: number
   rotulo: Rotulo
+  /** Menor e maior IA das distros do grupo (ausentes em snapshots anteriores ao campo). */
+  ia_min?: number | null
+  ia_max?: number | null
   distros: DistroResultado[]
 }
 

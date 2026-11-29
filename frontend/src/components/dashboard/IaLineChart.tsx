@@ -16,7 +16,7 @@ function plural(n: number): string {
 }
 
 /**
- * "IA do 1º grupo por simulação" (Figma 51:520), da mais antiga para a mais recente.
+ * "IA do grupo mais aderente por simulação" (Figma 51:520), da mais antiga para a mais recente.
  * Eixo Y em %: começa no múltiplo de 10 abaixo do menor IA (como os 70–100 do Figma)
  * e termina em 100, sem esconder IA baixos.
  */
@@ -43,7 +43,7 @@ export function IaLineChart({ pontos, totalSimulacoes }: { pontos: PontoIA[]; to
 
   return (
     <ChartPanel
-      title="IA do 1º grupo por simulação"
+      title="IA do grupo mais aderente por simulação"
       description={descricao}
       legend={
         ultimo && (
@@ -118,7 +118,7 @@ export function IaLineChart({ pontos, totalSimulacoes }: { pontos: PontoIA[]; to
         </div>
       ) : (
         <p className="rounded-md border border-dashed border-line p-6 text-center text-body text-fg-muted">
-          Nenhuma simulação exibiu grupos, então não há IA do 1º grupo para mostrar.
+          Nenhuma simulação exibiu grupos, então não há IA do grupo mais aderente para mostrar.
         </p>
       )}
     </ChartPanel>

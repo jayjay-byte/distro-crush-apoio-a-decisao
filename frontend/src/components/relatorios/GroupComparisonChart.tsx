@@ -56,8 +56,8 @@ export function GroupComparisonChart({ grupos }: { grupos: GrupoResultado[] }) {
       description="IA do grupo · escala de 0 a 100%"
       legend={
         <div className="flex flex-wrap gap-4">
-          <LegendItem color={cores.bar}>1º grupo</LegendItem>
-          <LegendItem color={cores.serie3}>Demais grupos</LegendItem>
+          <LegendItem color={cores.bar}>Grupo mais aderente</LegendItem>
+          <LegendItem color={cores.serie3}>Também aderentes</LegendItem>
         </div>
       }
     >

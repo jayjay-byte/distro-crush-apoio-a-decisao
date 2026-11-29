@@ -44,7 +44,7 @@ function Indicadores({ dados }: { dados: DashboardOut }) {
         </p>
       </StatCard>
 
-      <StatCard title="Índice de Aderência (IA) do 1º grupo" icon={Layers} value={grupo ? formatPercent(grupo.ia) : '—'}>
+      <StatCard title="Índice de Aderência (IA) do grupo mais aderente" icon={Layers} value={grupo ? formatPercent(grupo.ia) : '—'}>
         {grupo ? (
           <>
             <IaBar ia={grupo.ia} size="grupo" />

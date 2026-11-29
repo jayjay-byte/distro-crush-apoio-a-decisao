@@ -21,8 +21,8 @@ type ResultHeaderProps = {
 
 /**
  * Título do resultado (Figma 10:22964):
- * - sem destaque: "Seu perfil combina mais com: <1º grupo>";
- * - com destaque: "Destaque para o seu perfil: <distro>" + "Grupo mais aderente: <1º grupo>";
+ * - sem destaque: "Seu perfil combina mais com: <grupo mais aderente>";
+ * - com destaque: "Destaque para o seu perfil: <distro>" + "Grupo mais aderente: <grupo mais aderente>";
  * - sem grupos: "Distros compatíveis".
  */
 export function ResultHeader({ resultado, eyebrow, actions }: ResultHeaderProps) {
