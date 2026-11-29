@@ -1,4 +1,4 @@
-"""Recalcula o agrupamento das distros a partir de dados/ficha_distros_atualizada.xlsx.
+"""Recalcula o agrupamento das distros a partir de backend/dados/ficha_distros.xlsx.
 
 Método (docs/definicao-sistema.md, seção 5.1):
   1. Distância de Gower (Gower, 1971) com as 10 variáveis do agrupamento:
