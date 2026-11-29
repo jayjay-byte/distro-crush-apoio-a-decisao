@@ -229,11 +229,13 @@ Calculados pelo valor exato:
 | Rótulo | Faixa |
 |---|---|
 | Muito alta | ≥ 90% |
-| Alta | 75% a 89% |
-| Média | 50% a 74% |
+| Alta | ≥ 75% e < 90% |
+| Média | ≥ 50% e < 75% |
 | Baixa | < 50% |
 
 No Resultado, no Dashboard e nos Relatórios, o IA aparece em % inteiro, com barra e rótulo. No Detalhamento, aparece o valor exato com 1 casa decimal.
+
+> Como o percentual exibido é arredondado, uma distro com 89,5% aparece como 90%, mas recebe o rótulo Alta.
 
 ### 5.7 Grupos no resultado
 
@@ -474,7 +476,7 @@ https://www.figma.com/design/JdlZEFiqxe0mBQC5yCR38U/Distro-Crush
 
 **Referências da disciplina**
 
-- LAUDON, K. C.; LAUDON, J. P. (2004).
-- O'BRIEN, J. A.; MARAKAS, G. M. (2013).
-- STAIR, R. M.; REYNOLDS, G. W. (2005).
-- TURBAN, E.; MCLEAN, E.; WETHERBE, J. (2004).
+- LAUDON, K. C.; LAUDON, J. P. *Sistemas de Informação Gerenciais*. 5. ed. São Paulo: Pearson, 2004.
+- O'BRIEN, J. A.; MARAKAS, G. M. *Administração de sistemas de informação*. 15. ed. Porto Alegre: AMGH, 2013.
+- STAIR, R. M.; REYNOLDS, G. W. *Princípios de Sistemas de Informação*. 5. ed. Rio de Janeiro: LTC, 2005.
+- TURBAN, E.; McLEAN, E.; WETHERBE, J. *Tecnologia da Informação para Gestão*. 3. ed. Porto Alegre: Bookman, 2004.
