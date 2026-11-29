@@ -18,10 +18,10 @@ Projeto desenvolvido para a disciplina de Sistemas de Apoio à Decisão do curso
 ## Estrutura
 
 ```
-backend/    API em FastAPI, modelo de decisão e seed do banco
-frontend/   Interface em React
-dados/      Planilha com os dados das distribuições
-docs/       Documentação do projeto
+backend/          API em FastAPI, modelo de decisão e seed do banco
+  dados/          Planilha com os dados das distribuições (ficha_distros.xlsx)
+frontend/         Interface em React
+docs/             Documentação do projeto
 ```
 
 ## Como rodar localmente

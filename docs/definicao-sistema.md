@@ -2,7 +2,7 @@
 
 Sistema de Apoio à Decisão (SAD) que recomenda distribuições Linux.
 Base teórica principal: CASTRO, J. D. *Introducing Linux Distros*. Apress, 2016 (Cap. 2, Figura 2-1).
-Arquivo de dados: `ficha_distros_atualizada.xlsx` (abas `criterios_decisao`, `pesos`, `agrupamento`, `criterios`, `ficha_completa`).
+Arquivo de dados: `backend/dados/ficha_distros.xlsx` (abas `criterios_decisao`, `pesos`, `agrupamento`, `criterios`, `ficha_completa`).
 
 ---
 
