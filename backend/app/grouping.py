@@ -7,8 +7,8 @@ Especificação: docs/definicao-sistema.md, seção 5.3.
 from dataclasses import asdict
 
 from app import explain
-from app.decision import Avaliacao, ranquear, rotulo
-from app.schemas import DistroOut, DistroResultado, GrupoResultado, Respostas, Resultado
+from app.decision import Avaliacao, pesos_usados, ranquear, rotulo
+from app.schemas import DistroOut, DistroResultado, GrupoResultado, PesosOrigem, Respostas, Resultado
 
 MIN_DISTROS_GRUPO = 2
 MIN_GRUPOS = 3  # mínimo da faixa 3–7 do agrupamento
@@ -28,7 +28,21 @@ def _distro_resultado(av: Avaliacao, r: Respostas) -> DistroResultado:
     )
 
 
-def montar_resultado(ranking: list[Avaliacao], r: Respostas) -> Resultado:
+def _grupo_resultado(posicao: int, membros: list[Avaliacao], r: Respostas) -> GrupoResultado:
+    ia = _media(membros)
+    ia_min, ia_max = faixa_ia(membros)
+    return GrupoResultado(
+        posicao=posicao,
+        nome=membros[0].distro.grupo_nome,
+        ia=ia,
+        rotulo=rotulo(ia),
+        ia_min=ia_min,
+        ia_max=ia_max,
+        distros=[_distro_resultado(av, r) for av in membros],
+    )
+
+
+def montar_resultado(ranking: list[Avaliacao], r: Respostas, pesos_origem: PesosOrigem = "roc") -> Resultado:
     """Recebe as compatíveis já ordenadas (saída de `ranquear`)."""
     por_grupo: dict[str, list[Avaliacao]] = {}
     for av in ranking:
@@ -39,16 +53,7 @@ def montar_resultado(ranking: list[Avaliacao], r: Respostas) -> Resultado:
 
     # IA do grupo decrescente; empate: grupo com a distro mais bem posicionada.
     formados.sort(key=lambda m: (-round(_media(m), 9), m[0].posicao_geral))
-    grupos = [
-        GrupoResultado(
-            posicao=posicao,
-            nome=membros[0].distro.grupo_nome,
-            ia=_media(membros),
-            rotulo=rotulo(_media(membros)),
-            distros=[_distro_resultado(av, r) for av in membros],
-        )
-        for posicao, membros in enumerate(formados, start=1)
-    ]
+    grupos = [_grupo_resultado(posicao, membros, r) for posicao, membros in enumerate(formados, start=1)]
 
     # Isolada vai para destaque se superar o 1º grupo (ou se não houver grupos).
     ia_primeiro = grupos[0].ia if grupos else None
@@ -60,6 +65,7 @@ def montar_resultado(ranking: list[Avaliacao], r: Respostas) -> Resultado:
     return Resultado(
         compativeis=len(ranking),
         peso_respondido=ranking[0].peso_respondido if ranking else 0.0,
+        pesos_origem=pesos_origem,
         destaques=destaques,
         grupos=grupos,
         tambem_compativeis=tambem,
@@ -69,7 +75,14 @@ def montar_resultado(ranking: list[Avaliacao], r: Respostas) -> Resultado:
 
 def recomendar(distros: list[DistroOut], r: Respostas, pesos_iguais: bool = False) -> Resultado:
     """Ponto de entrada do motor: triagem, IA, ranking e agrupamento."""
-    return montar_resultado(ranquear(distros, r, pesos_iguais), r)
+    _, origem = pesos_usados(r, pesos_iguais)
+    return montar_resultado(ranquear(distros, r, pesos_iguais), r, origem)
+
+
+def faixa_ia(membros: list[Avaliacao]) -> tuple[float, float]:
+    """Menor e maior IA das distros compatíveis do grupo (só exibição; não muda a ordem)."""
+    ias = [av.ia for av in membros]
+    return min(ias), max(ias)
 
 
 def _media(membros: list[Avaliacao]) -> float:

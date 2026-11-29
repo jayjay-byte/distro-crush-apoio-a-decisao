@@ -170,7 +170,7 @@ export default function Relatorios() {
       <FilterBar
         selects={[
           { label: 'Propósito', placeholder: 'Todos os propósitos' },
-          { label: 'Distro no 1º grupo', placeholder: 'Todas as distros' },
+          { label: 'Distro no grupo mais aderente', placeholder: 'Todas as distros' },
         ]}
         resumo={dadosLista ? plural(dadosLista.total, 'simulação', 'simulações') : undefined}
       />

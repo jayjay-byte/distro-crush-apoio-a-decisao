@@ -6,7 +6,7 @@ type PanelProps = {
   description?: string
   /** Ações à direita do título. */
   actions?: ReactNode
-  /** Fundo e borda de destaque (1º grupo, destaques). */
+  /** Fundo e borda de destaque (grupo mais aderente, destaques). */
   highlight?: boolean
   /** Espaço entre os blocos (padrão `gap-4`; os cards de resultado usam `gap-3`). */
   gap?: 'gap-3' | 'gap-4'

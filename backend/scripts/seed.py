@@ -1,4 +1,4 @@
-"""Cria e popula o SQLite a partir de dados/ficha_distros_atualizada.xlsx.
+"""Cria e popula o SQLite a partir de backend/dados/ficha_distros.xlsx.
 
 Uso (dentro de backend/):
     python scripts/seed.py [--db caminho.db] [--xlsx caminho.xlsx]
@@ -23,12 +23,8 @@ from app.criteria import CRITERIOS, roc_weights  # noqa: E402
 from app.db import DB_PATH, Base, make_engine  # noqa: E402
 from app.models import Criterion, Distro, Group, User  # noqa: E402
 
-_XLSX_NOME = "ficha_distros_atualizada.xlsx"
-# Na Vercel só a pasta backend/ é enviada; localmente continua usando dados/ na raiz.
-XLSX_PATH = next(
-    (p for p in (BACKEND_DIR / "dados" / _XLSX_NOME, BACKEND_DIR.parent / "dados" / _XLSX_NOME) if p.exists()),
-    BACKEND_DIR.parent / "dados" / _XLSX_NOME,
-)
+# A planilha fica dentro de backend/ porque na Vercel só essa pasta é enviada.
+XLSX_PATH = BACKEND_DIR / "dados" / "ficha_distros.xlsx"
 
 # Valor da coluna `grupo` (sem acento) -> nome de exibição.
 GRUPO_NOMES = {
