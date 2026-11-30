@@ -2,6 +2,10 @@
 
 Uso (dentro de backend/):
     python scripts/simular.py P1 [--pesos-iguais] [--db caminho.db]
+    python scripts/simular.py P8 [--db caminho.db]
+
+P1 a P7 usam os pesos ROC (ou pesos iguais, com --pesos-iguais). P8 a P10 usam pesos
+definidos pelo usuário, e --pesos-iguais não vale para elas.
 
 Serve para conferência manual com a especificação (seção 8) e a aba `pesos`.
 """
@@ -18,7 +22,7 @@ from sqlalchemy.orm import Session  # noqa: E402
 from app.db import DB_PATH, make_engine  # noqa: E402
 from app.grouping import recomendar  # noqa: E402
 from app.main import fetch_distros  # noqa: E402
-from app.personas import PERSONAS  # noqa: E402
+from app.personas import PERSONAS, PERSONAS_PESOS  # noqa: E402
 from app.schemas import DistroResultado  # noqa: E402
 
 
@@ -34,29 +38,45 @@ def _imprimir_distro(d: DistroResultado, recuo: str = "  ") -> None:
         print(f"{recuo}    aviso: {aviso}")
 
 
+TODAS = {**PERSONAS, **PERSONAS_PESOS}
+
+
+def _cabecalho(persona: str, respostas, pesos_iguais: bool) -> str:
+    if respostas.pesos is not None:
+        notas = ", ".join(f"{k} {v}" for k, v in respostas.pesos.model_dump().items())
+        return f"=== {persona} (seus pesos: {notas}) ==="
+    return f"=== {persona} ({'pesos iguais' if pesos_iguais else 'pesos ROC'}) ==="
+
+
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description="Simula uma persona no motor de decisão.")
-    parser.add_argument("persona", help=f"uma de: {', '.join(PERSONAS)}")
+    parser.add_argument("persona", help=f"uma de: {', '.join(TODAS)}")
     parser.add_argument("--pesos-iguais", action="store_true", help="análise de sensibilidade")
     parser.add_argument("--db", type=Path, default=DB_PATH, help="arquivo SQLite (rode o seed antes)")
     args = parser.parse_args()
 
     persona = args.persona.upper()
-    if persona not in PERSONAS:
-        sys.exit(f"Persona desconhecida: {args.persona}. Use uma de: {', '.join(PERSONAS)}.")
+    if persona not in TODAS:
+        sys.exit(f"Persona desconhecida: {args.persona}. Use uma de: {', '.join(TODAS)}.")
+    if persona in PERSONAS_PESOS and args.pesos_iguais:
+        sys.exit(
+            f"A opção --pesos-iguais não vale para {persona}: ela usa pesos definidos pelo usuário. "
+            f"Use --pesos-iguais só com {', '.join(PERSONAS)}."
+        )
     if not args.db.exists():
         sys.exit(f"Banco não encontrado em {args.db}. Rode antes: python scripts/seed.py")
 
-    respostas = PERSONAS[persona]
+    respostas = TODAS[persona]
     engine = make_engine(args.db)
     with Session(engine) as db:
         distros = fetch_distros(db)
     engine.dispose()
     res = recomendar(distros, respostas, pesos_iguais=args.pesos_iguais)
 
-    print(f"=== {persona} ({'pesos iguais' if args.pesos_iguais else 'pesos ROC'}) ===")
-    for campo, valor in respostas.model_dump().items():
+    print(_cabecalho(persona, respostas, args.pesos_iguais))
+    for campo, valor in respostas.model_dump(exclude={"pesos"}).items():
         print(f"  {campo:<13} {valor}")
     print(f"\nCompatíveis: {res.compativeis}   Peso respondido: {res.peso_respondido:.4f}")
     print("IA: quanto a distro atende às suas respostas, não é chance de sucesso.")

@@ -107,7 +107,7 @@ peso_k = nota_k / Σ notas (dos 6 critérios)
 - Se a soma dos pesos dos critérios **respondidos** for 0, a simulação é recusada: *"Defina ao menos um peso maior que zero"*.
 - Peso 0 num critério significa que ele não importa para o usuário; ele continua aparecendo no Detalhamento, com contribuição 0.
 
-**Sem pesos definidos (padrão):** o sistema usa os pesos ROC exatos (Barron & Barrett, 1996), sem nenhuma mudança de comportamento. A ordem de importância segue a Figura 2-1 do livro. Fórmula: `w_k = (1/n) × Σ_{i=k..n} 1/i`, com n = 6.
+**Sem pesos definidos (padrão):** o sistema usa os pesos ROC exatos (Barron & Barrett, 1996), sem nenhuma mudança de comportamento. O ROC como padrão segue o método SMARTER (Edwards & Barron, 1994), que usa os pesos ROC quando o decisor só ordena os critérios. A ordem de importância segue a Figura 2-1 do livro. Fórmula: `w_k = (1/n) × Σ_{i=k..n} 1/i`, com n = 6.
 
 **Pesos sugeridos (escala de 0 a 10):** o ROC é convertido para a escala do usuário por `round(10 × w_k / w_1)`, e esses valores aparecem como sugestão inicial.
 
@@ -385,6 +385,20 @@ Exemplo da tela (P1). Respostas: uso geral, desktop, fórum, iniciante, 8 GB, 12
 4. Família Arch, 77%: Manjaro 84%, CachyOS 82%, Arch 64%
 5. Independentes sem systemd, 53%: Slackware 59%, Gentoo 58%, Void 42%
 
+### Personas com pesos do usuário
+
+P8 a P10 repetem as respostas de P1, P2 e P3 e mudam só os pesos (notas de 0 a 10, seção 4.3), para mostrar o efeito dos pesos no ranking de grupos. Não têm coluna de pesos iguais: a sensibilidade delas compara seus pesos × ROC.
+
+| ID | Perfil | Respostas | Pesos (0 a 10) | Compatíveis | Grupos | Grupo mais aderente (IA) | Distro de maior IA | Grupo mais aderente com ROC |
+|---|---|---|---|---|---|---|---|---|
+| P8 | Iniciante, uso geral, prioriza suporte e estabilidade | as da P1 | propósito 5 · usabilidade 5 · suporte 10 · estabilidade 10 · init 1 · ambiente gráfico 1 | 21 | 5 | Família Debian (0,893) | Linux Mint (1,000) | Amigáveis base Ubuntu (muda) |
+| P9 | Avançado, rolling, prioriza suporte e estabilidade | as da P2 | os mesmos da P8 | 21 | 5 | Família Arch (0,992) | Manjaro (1,000) | Família Arch (mantém) |
+| P10 | Jogos, intermediário, prioriza usabilidade | as da P3 | propósito 4 · usabilidade 10 · suporte 6 · estabilidade 3 · init 1 · ambiente gráfico 1 | 26 | 6 | Família Arch (0,762) | Garuda Linux (1,000) | Jogos (muda) |
+
+- P8: Mint segue com o maior IA (1,000), mas Amigáveis base Ubuntu cai para 3º (86,8%), porque elementary OS (0,656) e Pop!_OS (0,617) baixam a média.
+- P9: Família Arch se mantém; Independentes sem systemd sobe para 2º e Generalistas e corporativas cai para 3º.
+- P10: com menos peso em propósito, SteamOS, Bazzite e Nobara caem para 0,714, e Família Arch (Garuda 1,000; Manjaro e CachyOS 0,810) passa o grupo Jogos (71,4%).
+
 ---
 
 ## 9. Técnicas de análise empregadas
@@ -405,7 +419,7 @@ Software: Python 3 (SciPy, scikit-learn, NumPy, openpyxl, matplotlib).
 - BARRON, F. H.; BARRETT, B. E. Decision quality using ranked attribute weights. *Management Science*, v. 42, n. 11, p. 1515-1523, 1996.
 - CASTRO, J. D. *Introducing Linux Distros*. Apress, 2016.
 - EDWARDS, W. How to use multiattribute utility measurement for social decisionmaking. *IEEE Transactions on Systems, Man, and Cybernetics*, v. 7, n. 5, p. 326-340, 1977.
-- EDWARDS, W.; BARRON, F. H. SMARTS and SMARTER. *Organizational Behavior and Human Decision Processes*, v. 60, n. 3, p. 306-325, 1994.
+- EDWARDS, W.; BARRON, F. H. SMARTS and SMARTER: improved simple methods for multiattribute utility measurement. *Organizational Behavior and Human Decision Processes*, v. 60, n. 3, p. 306-325, 1994.
 - GOWER, J. C. A general coefficient of similarity and some of its properties. *Biometrics*, v. 27, n. 4, p. 857-871, 1971.
 - HUANG, Z. Extensions to the k-means algorithm for clustering large data sets with categorical values. *Data Mining and Knowledge Discovery*, v. 2, p. 283-304, 1998.
 - KAUFMAN, L.; ROUSSEEUW, P. J. *Finding Groups in Data*. Wiley, 1990.
