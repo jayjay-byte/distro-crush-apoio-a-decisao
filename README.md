@@ -180,7 +180,7 @@ peso_k = nota_k / Σ notas (dos 6 critérios)
 - Peso 0 significa que o critério não importa; ele continua no Detalhamento, com contribuição 0.
 - Se a soma dos pesos dos critérios respondidos for 0, a simulação é recusada: "Defina ao menos um peso maior que zero".
 
-**Padrão sugerido: ROC (Barron & Barrett, 1996).** Sem pesos definidos, o sistema usa os pesos ROC exatos, calculados pela fórmula, com a ordem de importância da Figura 2-1:
+**Padrão sugerido: ROC (Barron & Barrett, 1996; SMARTER, Edwards & Barron, 1994).** O método SMARTER usa os pesos ROC quando o decisor só ordena os critérios. Sem pesos definidos, o sistema usa os pesos ROC exatos, calculados pela fórmula, com a ordem de importância da Figura 2-1:
 
 ```
 w_k = (1/n) × Σ_{i=k..n} 1/i,   com n = 6
@@ -371,7 +371,8 @@ pytest
 
 | Arquivo | O que cobre |
 |---|---|
-| `tests/test_personas.py` | As 7 personas de validação (compatíveis, grupos, grupo mais aderente e IA, distro de maior IA, destaques e também compatíveis); soma dos pesos ROC = 1; sensibilidade com pesos iguais; aviso de poucos grupos; desempate dentro do grupo; "onde perdeu pontos"; avisos sem duplicatas; rótulos do IA |
+| `tests/test_personas.py` | As 7 personas de validação com pesos ROC, P1 a P7 (compatíveis, grupos, grupo mais aderente e IA, distro de maior IA, destaques e também compatíveis); soma dos pesos ROC = 1; sensibilidade com pesos iguais; aviso de poucos grupos; desempate dentro do grupo; "onde perdeu pontos"; avisos sem duplicatas; rótulos do IA |
+| `tests/test_personas_pesos.py` | Personas P8 a P10, com pesos do usuário: compatíveis, grupos, grupo mais aderente e IA, distro de maior IA, `pesos_origem = "usuario"`, pesos normalizados nas contribuições e comparação do grupo mais aderente com o ROC da persona base |
 | `tests/test_pesos_usuario.py` | Pesos sugeridos (10, 6, 4, 3, 1, 1); normalização dos pesos do usuário; notas iguais = pesos iguais; erros 422 (nota fora da faixa, não inteira, chave faltando, soma zero, pesos junto com pesos iguais); simulação salva com pesos e sensibilidade seus pesos × ROC |
 | `tests/test_faixa_ia.py` | Faixa do IA dos grupos (`ia_min ≤ ia ≤ ia_max`) nas personas, com ROC, pesos iguais e pesos personalizados; snapshot antigo sem a faixa |
 | `tests/test_api.py` | Login, rotas protegidas (401), what-if sem salvar, salvar/listar/detalhar, isolamento entre usuários (404), paginação, sensibilidade e dashboard |
@@ -392,7 +393,15 @@ Personas de validação (pesos ROC):
 
 Na P5, Arch Linux (0,174) aparece em "Também compatíveis". Na P7, Tiny Core Linux (0,721) aparece em Destaques e openSUSE (0,186) em "Também compatíveis", com o aviso de poucos grupos.
 
-Para conferir uma persona no terminal: `python scripts/simular.py P1` (ou `--pesos-iguais`).
+Personas com pesos do usuário (P8 a P10: mesmas respostas de P1, P2 e P3, com outros pesos; nenhuma tem destaques nem também compatíveis):
+
+| ID | Perfil | Respostas | Pesos (0 a 10) | Compatíveis | Grupos | Grupo mais aderente (IA) | Distro de maior IA | Grupo mais aderente com ROC |
+|---|---|---|---|---|---|---|---|---|
+| P8 | Iniciante, uso geral, prioriza suporte e estabilidade | as da P1 | propósito 5 · usabilidade 5 · suporte 10 · estabilidade 10 · init 1 · ambiente gráfico 1 | 21 | 5 | Família Debian (0,893) | Linux Mint (1,000) | Amigáveis base Ubuntu (muda) |
+| P9 | Avançado, rolling, prioriza suporte e estabilidade | as da P2 | os mesmos da P8 | 21 | 5 | Família Arch (0,992) | Manjaro (1,000) | Família Arch (mantém) |
+| P10 | Jogos, intermediário, prioriza usabilidade | as da P3 | propósito 4 · usabilidade 10 · suporte 6 · estabilidade 3 · init 1 · ambiente gráfico 1 | 26 | 6 | Família Arch (0,762) | Garuda Linux (1,000) | Jogos (muda) |
+
+Para conferir uma persona no terminal: `python scripts/simular.py P1` (ou `--pesos-iguais`, só de P1 a P7). De P8 a P10, o cabeçalho mostra "seus pesos" e as notas usadas.
 
 ---
 
@@ -469,6 +478,7 @@ https://www.figma.com/design/JdlZEFiqxe0mBQC5yCR38U/Distro-Crush
 - CASTRO, J. D. *Introducing Linux Distros*. Apress, 2016.
 - DISTROWATCH. Disponível em: https://distrowatch.com.
 - EDWARDS, W. How to use multiattribute utility measurement for social decisionmaking. *IEEE Transactions on Systems, Man, and Cybernetics*, v. 7, n. 5, p. 326-340, 1977.
+- EDWARDS, W.; BARRON, F. H. SMARTS and SMARTER: improved simple methods for multiattribute utility measurement. *Organizational Behavior and Human Decision Processes*, v. 60, n. 3, p. 306-325, 1994.
 - GOWER, J. C. A general coefficient of similarity and some of its properties. *Biometrics*, v. 27, n. 4, p. 857-871, 1971.
 - KAUFMAN, L.; ROUSSEEUW, P. J. *Finding Groups in Data*. Wiley, 1990.
 - ROUSSEEUW, P. J. Silhouettes. *Journal of Computational and Applied Mathematics*, v. 20, p. 53-65, 1987.
