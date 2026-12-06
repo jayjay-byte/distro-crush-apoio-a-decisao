@@ -6,9 +6,15 @@ Se um teste falhar, o problema está no código, não na expectativa.
 
 import pytest
 
+from app.criteria import suggested_weights
 from app.decision import ranquear
 from app.grouping import recomendar
-from app.personas import BASE_PERSONAS_PESOS, PERSONAS, PERSONAS_PESOS
+from app.personas import (
+    BASE_PERSONAS_PESOS,
+    CRITERIOS_NAO_RESPONDIDOS_PESOS,
+    PERSONAS,
+    PERSONAS_PESOS,
+)
 
 APPROX = {"abs": 1e-3}
 
@@ -80,3 +86,54 @@ def test_p8_mint_lidera_mas_grupo_amigaveis_cai_para_terceiro(distros):
     amigaveis = res.grupos[2]
     assert amigaveis.distros[0].nome == "Linux Mint"
     assert amigaveis.ia_max == pytest.approx(1.0, **APPROX)
+
+
+@pytest.mark.parametrize("persona", ESPERADO)
+def test_criterio_nao_respondido_tem_peso_sugerido(persona):
+    """A tela desabilita o peso do critério "Sem preferência" e envia o sugerido do ROC."""
+    r = PERSONAS_PESOS[persona]
+    nao_respondidos = set(r.pesos.model_dump()) - r.criterios_respondidos()
+    assert nao_respondidos == set(CRITERIOS_NAO_RESPONDIDOS_PESOS[persona])
+    sugeridos = suggested_weights()
+    for criterio in nao_respondidos:
+        assert getattr(r.pesos, criterio) == sugeridos[criterio]
+
+
+def _resumo(res):
+    """Estrutura (grupos, distros e posições, destaques, também compatíveis, avisos) e IAs."""
+    estrutura = (
+        res.compativeis,
+        [(g.nome, [(d.nome, d.posicao_geral) for d in g.distros]) for g in res.grupos],
+        [d.nome for d in res.destaques],
+        [d.nome for d in res.tambem_compativeis],
+        res.avisos,
+    )
+    ias = [
+        valor
+        for g in res.grupos
+        for valor in (g.ia, g.ia_min, g.ia_max, *(d.ia for d in g.distros))
+    ] + [d.ia for d in res.destaques + res.tambem_compativeis]
+    return estrutura, ias
+
+
+@pytest.mark.parametrize("persona", ["P9", "P10"])
+@pytest.mark.parametrize("nota", [0, 7])
+def test_nota_de_criterio_nao_respondido_nao_altera_resultado(distros, persona, nota):
+    r = PERSONAS_PESOS[persona]
+    trocados = {c: nota for c in CRITERIOS_NAO_RESPONDIDOS_PESOS[persona]}
+    assert trocados
+    outra = r.model_copy(update={"pesos": r.pesos.model_copy(update=trocados)})
+
+    original, alterado = recomendar(distros, r), recomendar(distros, outra)
+    assert alterado.grupos[0].nome == original.grupos[0].nome == ESPERADO[persona][2]
+    estrutura, ias = _resumo(original)
+    estrutura_alterada, ias_alterados = _resumo(alterado)
+    assert estrutura_alterada == estrutura
+    assert ias_alterados == pytest.approx(ias, abs=1e-9)
+
+
+def test_p9_peso_respondido_sem_suporte(distros):
+    """P9: suporte (4) não respondido; peso respondido = (5 + 5 + 10 + 1 + 1) / 26."""
+    res = recomendar(distros, PERSONAS_PESOS["P9"])
+    assert res.peso_respondido == pytest.approx(22 / 26, **APPROX)
+    assert res.peso_respondido == pytest.approx(0.8462, **APPROX)
