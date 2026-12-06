@@ -398,8 +398,10 @@ Personas com pesos do usuário (P8 a P10: mesmas respostas de P1, P2 e P3, com o
 | ID | Perfil | Respostas | Pesos (0 a 10) | Compatíveis | Grupos | Grupo mais aderente (IA) | Distro de maior IA | Grupo mais aderente com ROC |
 |---|---|---|---|---|---|---|---|---|
 | P8 | Iniciante, uso geral, prioriza suporte e estabilidade | as da P1 | propósito 5 · usabilidade 5 · suporte 10 · estabilidade 10 · init 1 · ambiente gráfico 1 | 21 | 5 | Família Debian (0,893) | Linux Mint (1,000) | Amigáveis base Ubuntu (muda) |
-| P9 | Avançado, rolling, prioriza suporte e estabilidade | as da P2 | os mesmos da P8 | 21 | 5 | Família Arch (0,992) | Manjaro (1,000) | Família Arch (mantém) |
-| P10 | Jogos, intermediário, prioriza usabilidade | as da P3 | propósito 4 · usabilidade 10 · suporte 6 · estabilidade 3 · init 1 · ambiente gráfico 1 | 26 | 6 | Família Arch (0,762) | Garuda Linux (1,000) | Jogos (muda) |
+| P9 | Avançado, rolling, prioriza estabilidade | as da P2 | propósito 5 · usabilidade 5 · suporte — · estabilidade 10 · init 1 · ambiente gráfico 1 | 21 | 5 | Família Arch (0,992) | Manjaro (1,000) | Família Arch (mantém) |
+| P10 | Jogos, intermediário, prioriza usabilidade | as da P3 | propósito 4 · usabilidade 10 · suporte 6 · estabilidade — · init — · ambiente gráfico 1 | 26 | 6 | Família Arch (0,762) | Garuda Linux (1,000) | Jogos (muda) |
+
+— = não respondido. Critério não respondido não recebe peso: a tela desabilita o campo, e o critério sai do cálculo. Em `app/personas.py`, esses critérios ficam com o peso sugerido do ROC (o que a tela envia com o campo desabilitado).
 
 Para conferir uma persona no terminal: `python scripts/simular.py P1` (ou `--pesos-iguais`, só de P1 a P7). De P8 a P10, o cabeçalho mostra "seus pesos" e as notas usadas.
 

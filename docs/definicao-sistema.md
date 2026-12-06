@@ -392,8 +392,10 @@ P8 a P10 repetem as respostas de P1, P2 e P3 e mudam só os pesos (notas de 0 a 
 | ID | Perfil | Respostas | Pesos (0 a 10) | Compatíveis | Grupos | Grupo mais aderente (IA) | Distro de maior IA | Grupo mais aderente com ROC |
 |---|---|---|---|---|---|---|---|---|
 | P8 | Iniciante, uso geral, prioriza suporte e estabilidade | as da P1 | propósito 5 · usabilidade 5 · suporte 10 · estabilidade 10 · init 1 · ambiente gráfico 1 | 21 | 5 | Família Debian (0,893) | Linux Mint (1,000) | Amigáveis base Ubuntu (muda) |
-| P9 | Avançado, rolling, prioriza suporte e estabilidade | as da P2 | os mesmos da P8 | 21 | 5 | Família Arch (0,992) | Manjaro (1,000) | Família Arch (mantém) |
-| P10 | Jogos, intermediário, prioriza usabilidade | as da P3 | propósito 4 · usabilidade 10 · suporte 6 · estabilidade 3 · init 1 · ambiente gráfico 1 | 26 | 6 | Família Arch (0,762) | Garuda Linux (1,000) | Jogos (muda) |
+| P9 | Avançado, rolling, prioriza estabilidade | as da P2 | propósito 5 · usabilidade 5 · suporte — · estabilidade 10 · init 1 · ambiente gráfico 1 | 21 | 5 | Família Arch (0,992) | Manjaro (1,000) | Família Arch (mantém) |
+| P10 | Jogos, intermediário, prioriza usabilidade | as da P3 | propósito 4 · usabilidade 10 · suporte 6 · estabilidade — · init — · ambiente gráfico 1 | 26 | 6 | Família Arch (0,762) | Garuda Linux (1,000) | Jogos (muda) |
+
+— = não respondido. Critério não respondido não recebe peso: a tela desabilita o campo, e o critério sai do cálculo. Em `app/personas.py`, esses critérios ficam com o peso sugerido do ROC (o que a tela envia com o campo desabilitado).
 
 - P8: Mint segue com o maior IA (1,000), mas Amigáveis base Ubuntu cai para 3º (86,8%), porque elementary OS (0,656) e Pop!_OS (0,617) baixam a média.
 - P9: Família Arch se mantém; Independentes sem systemd sobe para 2º e Generalistas e corporativas cai para 3º.
