@@ -46,12 +46,30 @@ PERSONAS: dict[str, Respostas] = {
     ),
 }
 
+# Critério não respondido ("Sem preferência") não recebe peso: na tela, o campo fica desabilitado
+# e envia o peso sugerido do ROC (`criteria.suggested_weights`: 10, 6, 4, 3, 1, 1). O motor tira
+# esse critério do numerador e do denominador, então a nota dele não altera o IA.
+
+# P8 (respostas da P1): todos os critérios respondidos.
 PESOS_SUPORTE_ESTABILIDADE = PesosUsuario(
     proposito=5, usabilidade=5, suporte=10, estabilidade=10, init=1, ambiente_grafico=1,
 )
+# P9 (respostas da P2): ajuda = null, então suporte fica com o sugerido (4).
+PESOS_ESTABILIDADE = PesosUsuario(
+    proposito=5, usabilidade=5, suporte=4, estabilidade=10, init=1, ambiente_grafico=1,
+)
+# P10 (respostas da P3): atualizacoes = null e init = null, então estabilidade (3) e init (1)
+# ficam com os sugeridos.
 PESOS_USABILIDADE = PesosUsuario(
     proposito=4, usabilidade=10, suporte=6, estabilidade=3, init=1, ambiente_grafico=1,
 )
+
+# persona -> critérios sem resposta (o peso deles é o sugerido e não entra no cálculo)
+CRITERIOS_NAO_RESPONDIDOS_PESOS: dict[str, tuple[str, ...]] = {
+    "P8": (),
+    "P9": ("suporte",),
+    "P10": ("estabilidade", "init"),
+}
 
 # persona -> persona base (mesmas respostas, sem pesos)
 BASE_PERSONAS_PESOS: dict[str, str] = {"P8": "P1", "P9": "P2", "P10": "P3"}
@@ -63,6 +81,6 @@ def _com_pesos(base: str, pesos: PesosUsuario) -> Respostas:
 
 PERSONAS_PESOS: dict[str, Respostas] = {
     "P8": _com_pesos("P1", PESOS_SUPORTE_ESTABILIDADE),   # Iniciante, uso geral, prioriza suporte e estabilidade
-    "P9": _com_pesos("P2", PESOS_SUPORTE_ESTABILIDADE),   # Avançado, rolling, prioriza suporte e estabilidade
+    "P9": _com_pesos("P2", PESOS_ESTABILIDADE),           # Avançado, rolling, prioriza estabilidade
     "P10": _com_pesos("P3", PESOS_USABILIDADE),           # Jogos, intermediário, prioriza usabilidade
 }
